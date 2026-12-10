@@ -14,7 +14,7 @@ date: 2026-12-06
 ### 1.1 Problem statement
 
 The test set has 3,561 grade-5 problems in Ukrainian, covering 29 skills: arithmetic, decimals and fractions, divisibility,
-rounding, equations, units, geometry, percentages and word problems. The organisers' reference is 81–84 % for CoT prompting.
+rounding, equations, units, geometry, percentages and word problems. The organisers' reference is 81-84 % for CoT prompting.
 The Gemma models are weak at arithmetic but usually understand the problem. We therefore let the model write code that we
 execute, compare prompting strategies on both models, and then distil a teacher into MamayLM. Run keys match
 `code/notebooks` and `results/`.
@@ -120,7 +120,7 @@ model also needs no examples in the prompt.
   - In float32 the Triton attention kernel needs 80 KB of shared memory per SM, but the T4 has 64 KB. KV blocks of 16
     instead of 64 do not change this.
   - Compiled FlexAttention needs 84 KB.
-  - Eager FlexAttention passes a smoke test (16 prompts in 30–39 s), but fails during the full run.
+  - Eager FlexAttention passes a smoke test (16 prompts in 30-39 s), but fails during the full run.
   - All Gemma and MamayLM generation therefore ran on `transformers` in float32 across both GPUs. This was much slower and
     limited SC5 to the validation set.
 - **First transformers run.** `device_map="auto"` put almost all weights on GPU 0, and the SC5 job ran out of memory after
@@ -139,8 +139,8 @@ distilling verified Qwen3-4B solutions on our own synthetic problems lifts Mamay
 ### 3.1 Final model
 
 Selected submissions:
-- `eval submit – Version 1`: fine-tuned MamayLM, tool use, greedy; validation 98.7 %, public 0.99438.
-- `prompting – Version 5`: MamayLM, tool use + 4 examples, no fine-tuning; validation 91.2 %, public 0.90074.
+- `eval submit - Version 1` (`submission.csv`) : fine-tuned MamayLM, tool use, greedy; validation 98.7 %, public 0.99438.
+- `prompting - Version 5` (`submission_base.csv`) : MamayLM, tool use + 4 examples, no fine-tuning; validation 91.2 %, public 0.90074.
 
 1. **Data:** 1,205 train and 2,851 synthetic problems with Qwen3-4B tool-use solutions verified by execution.
 2. **Model:** MamayLM-Gemma-3-4B-IT + LoRA (r = 16), merged to 16-bit and published on Hugging Face with a model card.
